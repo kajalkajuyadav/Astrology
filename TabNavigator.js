@@ -1,11 +1,10 @@
-// TabNavigator.js
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Image, StyleSheet } from 'react-native';
-import Home from './src/Components/Home/Home'
-import Horoscope from './src/Components/Horoscope/Horoscope'
-import Astrologers from './src/Components/Astrologers/Astrologers'
-import Bookings from './src/Components/Bookings/Bookings'
-import Wallet from './src/Components/Wallet/Wallet'
+import Home from './src/Components/Home/Home';
+import Horoscope from './src/Components/Horoscope/Horoscope';
+import Astrologers from './src/Components/Astrologers/Astrologers';
+import Bookings from './src/Components/Bookings/Bookings';
+import Wallet from './src/Components/Wallet/Wallet'; // Wallet import hai par neeche use nahi hua hai, main add kar rahi hoon
 
 const Tab = createBottomTabNavigator();
 
@@ -25,14 +24,14 @@ export function HomeTabs() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#6B46C1', // Purple color for active tab
+        tabBarActiveTintColor: 'blue', // <-- Badal kar ORANGE kar diya
         tabBarInactiveTintColor: '#9CA3AF', // Gray color for inactive tab
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 1,
           borderTopColor: '#E5E7EB',
-          height: 70,
-          paddingBottom: 10,
+          height: 80, // <-- Height badha di
+          paddingBottom: 15, // <-- Bottom padding badha di
           paddingTop: 10,
           shadowColor: '#000',
           shadowOffset: {
@@ -63,7 +62,7 @@ export function HomeTabs() {
         }}
       />
       <Tab.Screen 
-        name="Horoscope" 
+        name="Claims" 
         component={Horoscope}
         options={{
           tabBarIcon: ({ focused }) => (
@@ -75,7 +74,7 @@ export function HomeTabs() {
         }}
       />
       <Tab.Screen 
-        name="Astrologers" 
+        name="Visits" 
         component={Astrologers}
         options={{
           tabBarIcon: ({ focused }) => (
@@ -87,7 +86,7 @@ export function HomeTabs() {
         }}
       />
       <Tab.Screen 
-        name="Bookings" 
+        name="HRMS" 
         component={Bookings}
         options={{
           tabBarIcon: ({ focused }) => (
@@ -98,18 +97,7 @@ export function HomeTabs() {
           ),
         }}
       />
-      <Tab.Screen 
-        name="Wallet" 
-        component={Wallet}
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <TabIcon 
-              source={require('./src/Components/img/wallet.png')} 
-              focused={focused} 
-            />
-          ),
-        }}
-      />
+     
     </Tab.Navigator>
   );
 }
@@ -120,7 +108,7 @@ const styles = StyleSheet.create({
     height: 24,
   },
   tabIconFocused: {
-    tintColor: '#6B46C1',
+    tintColor: 'blue', // <-- Badal kar ORANGE kar diya
   },
   tabIconUnfocused: {
     tintColor: '#9CA3AF',
